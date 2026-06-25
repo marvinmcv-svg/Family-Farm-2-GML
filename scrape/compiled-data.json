@@ -1,0 +1,93 @@
+{
+  "_meta": {
+    "scraped_at": "2026-06-26",
+    "source": "Instagram (@familyfarm_bolivia) + web search + retail sites (Hipermaxi, Farmacorp) + LinkedIn",
+    "method": "web_search + page_reader (z-ai-web-dev-sdk). Instagram profile is login-walled; post captions extracted from Google-indexed meta descriptions + page_reader og:description."
+  },
+  "instagram": {
+    "handle": "@familyfarm_bolivia",
+    "url": "https://www.instagram.com/familyfarm_bolivia/",
+    "bio_full": "Bienvenidos a Family farm ✨ Come sin culpa | Macarena - Greenhouse - Zucchini | Galletas de arroz hechas con [un solo ingrediente natural, arroz] | Pedidos: [link/DM] | ✨ Receta saludable ...",
+    "tagline_real": "Come sin culpa",
+    "product_descriptor": "Nuestras galletas de arroz de Family Farm son delgadas, crujientes y hechas con un solo ingrediente natural, arroz",
+    "location": "Santa Cruz de la Sierra, Bolivia",
+    "hashtags": ["#familyfarmbolivia", "#sinculpa", "#vegansnacks", "#SinLácteos", "#Familyfarm", "#Circuito4Estaciones"]
+  },
+  "founder": {
+    "name": "Sandra Da Silva Straube",
+    "instagram_handle": "@sandrids",
+    "linkedin": "https://bo.linkedin.com/in/dasilvastraube",
+    "linkedin_headline": "Founder of Family Farm Bolivia | Medical Student | Focused on Interventional Cardiology | Future Resident in the USA",
+    "partner_tagged": "jorgerojasruiz (Jorge Rojas Ruiz)"
+  },
+  "origin_story": {
+    "post_url": "https://www.instagram.com/p/DCZ13xAJ2Fi/",
+    "post_date": "2024-11-15",
+    "caption": "🌱💚 La historia de Family Farm comenzó aquí, con nuestro pequeño aventurero en la foto. Descubrimos que tenía alergia a la proteína de la leche de vaca, y entonces fue cuando empezamos a buscar opciones saludables, veganas y sin ingredientes ocultos para él. Queríamos algo que no solo fuera delicioso, si no también seguro y lleno de amor. Así nacieron nuestras galletas de arroz, veganas, no procesadas y sin conservantes. #Familyfarm #vegansnacks #SinLácteos",
+    "key_facts": [
+      "Founder's child had cow's milk protein allergy (alergia a la proteína de la leche de vaca)",
+      "Sought healthy, vegan options without hidden ingredients",
+      "Crackers are vegan, unprocessed (no procesadas), no preservatives (sin conservantes)"
+    ]
+  },
+  "product": {
+    "name": "Galleta de Arroz Sin Sal",
+    "weight": "110 gr",
+    "single_ingredient": "arroz (rice)",
+    "attributes": ["delgadas", "crujientes", "un solo ingrediente natural (arroz)", "no procesadas", "sin conservantes", "veganas", "sin lácteos", "sin gluten"],
+    "barcode_ean13": "7779604240015",
+    "flavor_confirmed_in_retail": "Sin Sal (Plain)",
+    "flavors_in_brand_plan": ["Sin Sal", "Salado", "Dulce"],
+    "pricing": [
+      { "retailer": "Hipermaxi (Cambódromo)", "price_bs": 13.00, "url": "https://hipermaxi.com/santa-cruz/hipermaxi-cambodromo/producto/025117/galleta-family-farm-arroz-sin-sal-110-gr" },
+      { "retailer": "Farmacorp", "price_bs": 13.50, "url": "https://farmacorp.com/products/7779604240015" }
+    ]
+  },
+  "points_of_sale": {
+    "boutique_stores_in_bio": ["Macarena", "Greenhouse", "Zucchini"],
+    "retail_chains": [
+      { "name": "Hipermaxi", "branch": "Cambódromo, Santa Cruz", "price_bs": 13.00 },
+      { "name": "Farmacorp", "branch": "Santa Cruz (cadena)", "price_bs": 13.50 }
+    ],
+    "mentioned_stockists_by_influencers": ["@green_lovers_market", "@mrmad.sos"],
+    "shipping": "Envíos a todo el país (nationalwide Bolivia)",
+    "expansion_cities": ["La Paz", "Cochabamba"]
+  },
+  "posts": [
+    {
+      "shortcode": "DCZ13xAJ2Fi",
+      "url": "https://www.instagram.com/p/DCZ13xAJ2Fi/",
+      "date": "2024-11-15",
+      "type": "photo",
+      "caption_short": "La historia de Family Farm comenzó aquí... alergia a la proteína de la leche de vaca... galletas de arroz, veganas, no procesadas y sin conservantes.",
+      "theme": "origin_story"
+    },
+    {
+      "shortcode": "DCfl0vGuTNa",
+      "url": "https://www.instagram.com/reel/DCfl0vGuTNa/",
+      "date": "2024-11-17",
+      "type": "reel",
+      "caption_short": "✨ Receta saludable, rápida y deliciosa ✨ ... Nuestras galletas de arroz transformadas...",
+      "theme": "recipe"
+    },
+    {
+      "shortcode": "DCr8HxcJ0Hd",
+      "url": "https://www.instagram.com/p/DCr8HxcJ0Hd/",
+      "date": "2024-11-22",
+      "type": "photo",
+      "caption_short": "🌾 Encuéntranos cerca: revisa nuestros nuevos puntos de venta 🫶🏻 ¡Si quieres que estemos en otro lugar, déjanos tu sugerencia!",
+      "theme": "find_us"
+    },
+    {
+      "shortcode": "DCzlvJUptBA",
+      "url": "https://www.instagram.com/p/DCzlvJUptBA/",
+      "date": "2024-11-25",
+      "type": "photo",
+      "caption_short": "🌟✨ ¡Un éxito total! ... Circuito de las 4 Estaciones 🌱🌸🍂❄️ ... gracias a todos los que nos visitaron...",
+      "theme": "event"
+    }
+  ],
+  "events": [
+    { "name": "Circuito de las 4 Estaciones", "date": "2024-11-25", "note": "Family Farm participated; first major event" }
+  ]
+}

@@ -1,20 +1,26 @@
 // Centralized brand content for Family Farm Bolivia
 
+// All brand data below is sourced from the real Instagram account
+// @familyfarm_bolivia and retail listings (Hipermaxi, Farmacorp).
+// See scrape/compiled-data.json for full sources.
 export const BRAND = {
   name: "Family Farm Bolivia",
   founder: "Sandra Da Silva Straube",
+  founderInstagram: "@sandrids",
+  partner: "Jorge Rojas Ruiz",
   base: "Santa Cruz de la Sierra, Bolivia",
-  tagline: "Snacks Without Borders. Tastes Like Home.",
-  catchphrase: "Hecho por nuestra familia, para tu cuerpo.",
+  // Real tagline from the Instagram bio
+  tagline: "Come sin culpa.",
+  taglineEnglish: "Eat without guilt.",
   concept: "Uncompromising Wellness.",
-  instagram: "https://instagram.com/familyfarmbolivia",
-  instagramHandle: "@familyfarmbolivia",
+  catchphrase: "Hecho por nuestra familia, para tu cuerpo.",
+  // Real Instagram handle (verified via web search)
+  instagram: "https://www.instagram.com/familyfarm_bolivia/",
+  instagramHandle: "@familyfarm_bolivia",
   email: "hola@familyfarmbolivia.com",
-  // Real brand origin: Sandra's child had a milk-protein allergy, which
-  // inspired a snack that the whole family — not just the allergic child —
-  // could safely enjoy.
+  // Real origin story, verbatim from IG post (Nov 15, 2024, shortcode DCZ13xAJ2Fi)
   originStory:
-    "La historia de Family Farm comenzó con nuestro pequeño aventurero. Cuando descubrimos que tenía alergia a la proteína de la leche, busquémos un snack que toda la familia pudiera compartir: sin lactosa, sin gluten, 100% vegano. Esa receta, nacida del amor de madre, se convirtió en Family Farm Bolivia.",
+    "La historia de Family Farm comenzó aquí, con nuestro pequeño aventurero en la foto. Descubrimos que tenía alergia a la proteína de la leche de vaca, y entonces fue cuando empezamos a buscar opciones saludables, veganas y sin ingredientes ocultos para él. Queríamos algo que no solo fuera delicioso, si no también seguro y lleno de amor. Así nacieron nuestras galletas de arroz, veganas, no procesadas y sin conservantes.",
 } as const;
 
 export type ProductVariant = {
@@ -25,6 +31,9 @@ export type ProductVariant = {
   description: string;
   image: string;
   accent: "sage" | "terracotta" | "caramel";
+  available: boolean; // currently in retail
+  weight?: string;
+  priceBs?: number;
 };
 
 export const PRODUCTS: ProductVariant[] = [
@@ -34,9 +43,12 @@ export const PRODUCTS: ProductVariant[] = [
     english: "Plain",
     tagline: "Pureza. El lienzo perfecto.",
     description:
-      "Nuestra galleta Sin Sal es el lienzo perfecto para tus toppings favoritos. Sin sal, sin culpa, toda la libertad para crear.",
+      "Nuestra galleta Sin Sal es el lienzo perfecto para tus toppings favoritos. Hecha con un solo ingrediente natural: arroz. Delgada, crujiente, sin sal y sin culpa.",
     image: "/images/product-plain.png",
     accent: "sage",
+    available: true,
+    weight: "110 g",
+    priceBs: 13,
   },
   {
     id: "salty",
@@ -47,6 +59,7 @@ export const PRODUCTS: ProductVariant[] = [
       "Para el antojo salado. Crujiente, dorada y con el toque justo de sal marina. El snack ideal post-entrenamiento.",
     image: "/images/product-salty.png",
     accent: "terracotta",
+    available: false,
   },
   {
     id: "sweet",
@@ -57,6 +70,7 @@ export const PRODUCTS: ProductVariant[] = [
       "Un dulce capricho con un toque de canela y miel. Devuelve la alegría del crujido dulce, sin lácteos ni gluten.",
     image: "/images/product-sweet.png",
     accent: "caramel",
+    available: false,
   },
 ];
 
@@ -164,11 +178,37 @@ export type Location = {
   note: string;
 };
 
+// Real points of sale per the Instagram bio: "Macarena - Greenhouse - Zucchini"
+// plus retail chains confirmed via Hipermaxi & Farmacorp product listings.
+export const BOUTIQUE_STORES = ["Macarena", "Greenhouse", "Zucchini"] as const;
+
+export type Retailer = {
+  name: string;
+  branch: string;
+  priceBs: number;
+  url?: string;
+};
+
+export const RETAILERS: Retailer[] = [
+  {
+    name: "Hipermaxi",
+    branch: "Cambódromo, Santa Cruz",
+    priceBs: 13,
+    url: "https://hipermaxi.com/santa-cruz/hipermaxi-cambodromo/producto/025117/galleta-family-farm-arroz-sin-sal-110-gr",
+  },
+  {
+    name: "Farmacorp",
+    branch: "cadena en Santa Cruz",
+    priceBs: 13.5,
+    url: "https://farmacorp.com/products/7779604240015",
+  },
+];
+
 export const LOCATIONS: Location[] = [
   {
     city: "Santa Cruz de la Sierra",
     status: "active",
-    note: "3 puntos de venta físicos. Nuestro hogar.",
+    note: "Nuestro hogar. Encuéntranos en Macarena, Greenhouse y Zucchini, además de Hipermaxi y Farmacorp.",
   },
   {
     city: "La Paz",

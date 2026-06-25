@@ -44,15 +44,15 @@ export function Hero() {
           </Badge>
 
           <h1 className="font-serif text-4xl font-bold leading-[1.1] text-foreground sm:text-5xl lg:text-6xl text-balance">
-            Snacks{" "}
-            <span className="text-terracotta italic">Without Borders</span>.
+            Galletas de arroz
             <br />
-            Tastes Like Home.
+            para <span className="text-terracotta italic">come sin culpa</span>.
           </h1>
 
           <p className="mx-auto lg:mx-0 max-w-xl text-lg text-muted-foreground leading-relaxed">
-            Galletas de arroz crujientes, hechas con amor por nuestra familia en
-            Santa Cruz. Veganas, sin gluten y sin lactosa. Solo 18 calorías.
+            Hechas con <strong className="text-foreground">un solo ingrediente natural: arroz</strong>.
+            Delgadas, crujientes, veganas, sin gluten, sin lactosa, no procesadas
+            y sin conservantes. Creadas por nuestra familia en Santa Cruz, Bolivia.
             <span className="block mt-2 font-serif italic text-foreground">
               “{BRAND.catchphrase}”
             </span>

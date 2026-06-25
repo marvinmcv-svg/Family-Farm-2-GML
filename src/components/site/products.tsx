@@ -1,6 +1,6 @@
 import { PRODUCTS } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
-import { Check } from "lucide-react";
+import { Check, Sparkles } from "lucide-react";
 
 const accentMap: Record<
   string,
@@ -69,21 +69,23 @@ export function Products() {
               </h3>
               <p className="text-muted-foreground leading-relaxed">
                 Nuestras galletas de arroz de Family Farm son delgadas, crujientes
-                y hechas con ingredientes simples. Veganas, sin gluten y sin
-                lactosa, para que comas sin culpa en cualquier momento del día.
+                y hechas con <strong className="text-foreground">un solo ingrediente
+                natural: arroz</strong>. Veganas, sin gluten, sin lactosa, no
+                procesadas y sin conservantes. Para que comas sin culpa en
+                cualquier momento del día.
               </p>
               <div className="flex flex-wrap gap-4 pt-2">
                 <div>
-                  <p className="font-serif text-2xl font-bold text-terracotta">18</p>
-                  <p className="text-xs text-muted-foreground">cal/galleta</p>
+                  <p className="font-serif text-2xl font-bold text-terracotta">1</p>
+                  <p className="text-xs text-muted-foreground">ingrediente</p>
                 </div>
                 <div className="border-l border-border pl-4">
-                  <p className="font-serif text-2xl font-bold text-terracotta">20</p>
-                  <p className="text-xs text-muted-foreground">galletas/bolsa</p>
+                  <p className="font-serif text-2xl font-bold text-terracotta">110g</p>
+                  <p className="text-xs text-muted-foreground">por bolsa</p>
                 </div>
                 <div className="border-l border-border pl-4">
-                  <p className="font-serif text-2xl font-bold text-sage-foreground">3</p>
-                  <p className="text-xs text-muted-foreground">sabores</p>
+                  <p className="font-serif text-2xl font-bold text-terracotta">Bs 13</p>
+                  <p className="text-xs text-muted-foreground">precio ref.</p>
                 </div>
               </div>
             </div>
@@ -115,10 +117,21 @@ export function Products() {
                       {a.label}
                     </span>
                   </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-medium text-foreground/70 backdrop-blur">
-                      18 cal c/u
-                    </span>
+                  <div className="absolute top-3 right-3 flex flex-col items-end gap-1.5">
+                    {product.available ? (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sage/90 px-2.5 py-1 text-[11px] font-semibold text-sage-foreground backdrop-blur">
+                        <Check className="h-3 w-3" /> Disponible
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-terracotta/90 px-2.5 py-1 text-[11px] font-semibold text-terracotta-foreground backdrop-blur">
+                        <Sparkles className="h-3 w-3" /> Próximamente
+                      </span>
+                    )}
+                    {product.available && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-medium text-foreground/70 backdrop-blur">
+                        18 cal c/u
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -140,7 +153,7 @@ export function Products() {
                   </p>
 
                   <div className="mt-5 flex flex-wrap gap-1.5">
-                    {["Vegano", "Sin Gluten", "Sin Lactosa"].map((tag) => (
+                    {["Vegano", "Sin Gluten", "Sin Lactosa", "No procesadas", "Sin conservantes"].map((tag) => (
                       <Badge
                         key={tag}
                         variant="outline"
@@ -151,9 +164,15 @@ export function Products() {
                       </Badge>
                     ))}
                   </div>
-                  <p className="mt-4 text-xs text-muted-foreground">
-                    Bolsa de 20 galletas · {`0${i + 1}`}
-                  </p>
+                  {product.available ? (
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      Bolsa de {product.weight} · <span className="font-semibold text-terracotta">Bs {product.priceBs?.toFixed(0)}</span> · 20 galletas
+                    </p>
+                  ) : (
+                    <p className="mt-4 text-xs text-muted-foreground">
+                      En desarrollo · {`0${i + 1}`}
+                    </p>
+                  )}
                 </div>
               </article>
             );

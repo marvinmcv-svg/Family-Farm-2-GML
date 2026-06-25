@@ -61,13 +61,16 @@ export function Story() {
               <span className="text-terracotta">Wellness.</span>
             </h2>
 
-            {/* Origin story */}
+            {/* Origin story — verbatim from IG post (Nov 15, 2024) */}
             <div className="rounded-2xl border border-terracotta/20 bg-terracotta/5 p-5">
               <p className="text-sm font-semibold uppercase tracking-wider text-terracotta">
                 Cómo empezó todo
               </p>
-              <p className="mt-2 text-base text-foreground/90 leading-relaxed">
-                {BRAND.originStory}
+              <p className="mt-2 text-base text-foreground/90 leading-relaxed italic">
+                “{BRAND.originStory}”
+              </p>
+              <p className="mt-3 text-xs text-muted-foreground">
+                — {BRAND.founder} ({BRAND.founderInstagram}), fundadora
               </p>
             </div>
 

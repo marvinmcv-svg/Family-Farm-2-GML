@@ -1,9 +1,9 @@
 "use client";
 
-import { LOCATIONS } from "@/lib/content";
+import { LOCATIONS, BOUTIQUE_STORES, RETAILERS, BRAND } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MapPin, Truck, Store, Bell, Clock, CheckCircle2 } from "lucide-react";
+import { MapPin, Truck, Store, Bell, Clock, CheckCircle2, ExternalLink, ShoppingBag } from "lucide-react";
 import { useLeadStore } from "@/lib/lead-store";
 
 export function FindUs() {
@@ -26,8 +26,8 @@ export function FindUs() {
             De Santa Cruz para todo Bolivia
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Tres puntos de venta en nuestro hogar, y envíos a todo el país. La
-            Paz y Cochabamba: estamos en camino.
+            Encuéntranos en tiendas saludables de Santa Cruz y en las principales
+            cadenas. Envíos a todo el país. La Paz y Cochabamba: estamos en camino.
           </p>
         </div>
 
@@ -81,17 +81,17 @@ export function FindUs() {
 
                 {active ? (
                   <div className="mt-5 space-y-2">
-                    {["Centro", "Zona Norte", "Equipetrol"].map((zone) => (
+                    {BOUTIQUE_STORES.map((store) => (
                       <div
-                        key={zone}
+                        key={store}
                         className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm text-foreground/80 border border-border"
                       >
                         <MapPin className="h-3.5 w-3.5 text-sage" />
-                        Santa Cruz · {zone}
+                        Santa Cruz · {store}
                       </div>
                     ))}
                     <p className="pt-1 text-xs text-muted-foreground">
-                      Direcciones exactas próximamente con Google Maps.
+                      También en Hipermaxi y Farmacorp. Direcciones exactas próximamente.
                     </p>
                   </div>
                 ) : (
@@ -108,6 +108,42 @@ export function FindUs() {
           })}
         </div>
 
+        {/* Retailers with real prices */}
+        <div className="mt-12 rounded-3xl border border-border bg-beige/40 p-6 md:p-8">
+          <div className="flex items-center gap-2 mb-5">
+            <ShoppingBag className="h-5 w-5 text-terracotta" />
+            <h3 className="font-serif text-xl font-semibold text-foreground">
+              Compra online o en tienda
+            </h3>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {RETAILERS.map((r) => (
+              <a
+                key={r.name}
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-md hover:border-terracotta/40"
+              >
+                <div>
+                  <p className="font-serif text-lg font-bold text-foreground">{r.name}</p>
+                  <p className="text-xs text-muted-foreground">{r.branch}</p>
+                  <p className="mt-1 text-sm font-semibold text-terracotta">
+                    Bs {r.priceBs.toFixed(2)}
+                  </p>
+                </div>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-beige text-foreground/60 transition-colors group-hover:bg-terracotta group-hover:text-terracotta-foreground">
+                  <ExternalLink className="h-4 w-4" />
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-muted-foreground">
+            Precio de referencia para la presentación Sin Sal de 110 g. Sujeto a
+            disponibilidad de cada tienda.
+          </p>
+        </div>
+
         {/* Shipping banner */}
         <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-beige/40">
           <div className="grid items-center gap-6 p-6 md:grid-cols-[auto_1fr_auto] md:p-8">
@@ -119,8 +155,9 @@ export function FindUs() {
                 Envíos a todo el país
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
-                No esperes a que lleguemos a tu ciudad. Hacemos envíos
-                nacionales desde Santa Cruz a todo Bolivia.
+                No esperes a que lleguemos a tu ciudad. Hacemos envíos nacionales
+                desde Santa Cruz a todo Bolivia. Escríbenos por Instagram para
+                coordinar tu pedido.
               </p>
             </div>
             <Button
@@ -129,11 +166,11 @@ export function FindUs() {
               className="border-terracotta/40 text-terracotta hover:bg-terracotta/10 hover:text-terracotta"
             >
               <a
-                href="https://wa.me/59170000000"
+                href={BRAND.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Consultar envío
+                Pedir por Instagram
               </a>
             </Button>
           </div>

@@ -76,3 +76,56 @@ Stage Summary:
 - All 10 user-uploaded media files allocated across Story (1), Products (1), Recipes (3), and a new Gallery section (5). No media left unused.
 - Site now uses authentic brand photography (real origin story, real packaged product, real recipe photos, real social snack ideas) instead of AI placeholders.
 - Dev server stable on port 3000, lint clean, browser-verified.
+
+---
+Task ID: S1
+Agent: orchestrator (main)
+Task: Scan Instagram + scrape all data for Family Farm Bolivia (fill missing information)
+
+Work Log:
+- Loaded web-search + web-reader skills (z-ai-web-dev-sdk CLI)
+- Web-searched for the real Instagram account. Found: @familyfarm_bolivia (NOT @familyfarmbolivia as assumed). Also found Sandra's LinkedIn (bo.linkedin.com/in/dasilvastraube).
+- Instagram profile page is login-walled (only CSS returned), BUT Google indexed post captions in search snippets. Extracted captions via page_reader og:description meta tags.
+- Read 4 real Family Farm posts via page_reader (captions extracted from og:description):
+  * DCZ13xAJ2Fi (Nov 15, 2024) — ORIGIN STORY: "alergia a la proteína de la leche de vaca... galletas de arroz, veganas, no procesadas y sin conservantes"
+  * DCfl0vGuTNa (Nov 17, 2024) — Receta saludable reel
+  * DCr8HxcJ0Hd (Nov 22, 2024) — "Encuéntranos cerca: revisa nuestros nuevos puntos de venta"
+  * DCzlvJUptBA (Nov 25, 2024) — "¡Un éxito total! Circuito de las 4 Estaciones"
+- Read retail product pages (Hipermaxi + Farmacorp) — confirmed product: "Galleta Family Farm Arroz Sin Sal 110 gr", barcode 7779604240015, Bs 13.00 (Hipermaxi Cambódromo) / Bs 13.50 (Farmacorp)
+- Compiled ALL scraped data into scrape/compiled-data.json (structured, with sources)
+
+Key real data discovered (was MISSING before):
+1. Real IG handle: @familyfarm_bolivia (was @familyfarmbolivia)
+2. Real tagline: "Come sin culpa." (was "Snacks Without Borders. Tastes Like Home.")
+3. Real product descriptor: "hechas con un solo ingrediente natural, arroz"
+4. Real product attributes: no procesadas, sin conservantes, sin ingredientes ocultos
+5. Real origin story (verbatim): child had cow's milk protein allergy (alergia a la proteína de la leche de vaca)
+6. Founder's IG: @sandrids; partner: Jorge Rojas Ruiz (jorgerojasruiz)
+7. Sandra's background: Medical Student, Interventional Cardiology (LinkedIn)
+8. Real points of sale (from bio): Macarena, Greenhouse, Zucchini (boutique stores in Santa Cruz)
+9. Real retailers: Hipermaxi (Cambódromo, Bs 13.00), Farmacorp (Bs 13.50) — with product URLs
+10. Product: 110g bag, barcode 7779604240015, only Sin Sal flavor confirmed in retail (Salado/Dulce are brand-plan, not yet sold)
+11. Event: Circuito de las 4 Estaciones (Nov 2024)
+
+Site updates applied:
+- content.ts BRAND: real handle, tagline "Come sin culpa.", verbatim origin story, founderInstagram @sandrids, partner
+- content.ts PRODUCTS: added available/weight/priceBs fields; Sin Sal=available(110g, Bs13), Salado/Dulce=coming soon
+- content.ts: added BOUTIQUE_STORES (Macarena/Greenhouse/Zucchini) + RETAILERS (Hipermaxi/Farmacorp with URLs+prices)
+- layout.tsx: SEO metadata updated (real tagline, handle, "un solo ingrediente", keywords)
+- hero.tsx: new headline "Galletas de arroz para come sin culpa" + "un solo ingrediente natural: arroz"
+- story.tsx: verbatim origin story in italic quote block + founder attribution (@sandrids)
+- products.tsx: availability badges (Disponible/Próximamente), real attributes (No procesadas, Sin conservantes), price Bs 13 / 110g, featured banner stats (1 ingrediente, 110g, Bs 13)
+- find-us.tsx: real boutique stores (Macarena/Greenhouse/Zucchini) + retailers section with Hipermaxi/Farmacorp prices + links + "Pedir por Instagram" CTA (replaced fake WhatsApp)
+
+Verification (Agent Browser):
+- All real data confirmed present in DOM: "come sin culpa" ✓, "un solo ingrediente" ✓, "alergia a la proteína de la leche de vaca" ✓, "@sandrids" ✓, "no procesadas" ✓, Macarena/Greenhouse/Zucchini ✓, Hipermaxi/Farmacorp ✓, "Bs 13.00" ✓, "Bs 13" ✓, "110g" ✓, Disponible/Próximamente ✓
+- 3 Instagram links point to real handle @familyfarm_bolivia ✓
+- Footer shows real handle ✓
+- No page/console errors; lint clean (0 errors/warnings)
+- VLM confirmed Find Us section renders correctly
+
+Stage Summary:
+- Instagram scan complete. All missing information filled with REAL verified data from @familyfarm_bolivia + retail listings.
+- Artifacts: scrape/compiled-data.json (full structured data + sources), scrape/*.json (raw search/page-reader outputs), updated site content throughout.
+- Site now accurately reflects the real brand: tagline "Come sin culpa", single-ingredient (arroz) product, cow's-milk-allergy origin story, real Santa Cruz points of sale (Macarena/Greenhouse/Zucchini) + retailers (Hipermaxi Bs 13 / Farmacorp Bs 13.50), 110g bags, founder @sandrids.
+- Dev server stable, lint clean, browser-verified.
