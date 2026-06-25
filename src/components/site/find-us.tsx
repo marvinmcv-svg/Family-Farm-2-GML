@@ -1,0 +1,144 @@
+"use client";
+
+import { LOCATIONS } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { MapPin, Truck, Store, Bell, Clock, CheckCircle2 } from "lucide-react";
+import { useLeadStore } from "@/lib/lead-store";
+
+export function FindUs() {
+  const { openModal } = useLeadStore();
+
+  return (
+    <section
+      id="encuentranos"
+      className="relative py-20 md:py-28 bg-background"
+      aria-label="Encuéntranos"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mx-auto max-w-2xl text-center space-y-4">
+          <span className="inline-flex items-center gap-2 rounded-full border border-terracotta/30 bg-card px-3 py-1 text-xs font-semibold uppercase tracking-wider text-terracotta">
+            <MapPin className="h-3.5 w-3.5" />
+            Encuéntranos
+          </span>
+          <h2 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
+            De Santa Cruz para todo Bolivia
+          </h2>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Tres puntos de venta en nuestro hogar, y envíos a todo el país. La
+            Paz y Cochabamba: estamos en camino.
+          </p>
+        </div>
+
+        {/* Locations grid */}
+        <div className="mt-14 grid gap-6 md:grid-cols-3">
+          {LOCATIONS.map((loc) => {
+            const active = loc.status === "active";
+            return (
+              <div
+                key={loc.city}
+                className={`relative flex flex-col overflow-hidden rounded-3xl border p-6 transition-all duration-300 ${
+                  active
+                    ? "border-sage/40 bg-sage/5 hover:shadow-lg"
+                    : "border-dashed border-terracotta/40 bg-terracotta/5 hover:shadow-lg"
+                }`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <span
+                    className={`flex h-11 w-11 items-center justify-center rounded-full ${
+                      active ? "bg-sage/20 text-sage-foreground" : "bg-terracotta/15 text-terracotta"
+                    }`}
+                  >
+                    {active ? <Store className="h-5 w-5" /> : <Clock className="h-5 w-5" />}
+                  </span>
+                  <Badge
+                    variant="outline"
+                    className={
+                      active
+                        ? "border-sage/40 bg-sage/15 text-sage-foreground"
+                        : "border-terracotta/40 bg-terracotta/15 text-terracotta"
+                    }
+                  >
+                    {active ? (
+                      <span className="flex items-center gap-1">
+                        <CheckCircle2 className="h-3 w-3" /> Disponible
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-1">
+                        <Bell className="h-3 w-3" /> Próximamente
+                      </span>
+                    )}
+                  </Badge>
+                </div>
+
+                <h3 className="mt-4 font-serif text-2xl font-bold text-foreground">
+                  {loc.city}
+                </h3>
+                <p className="mt-2 flex-1 text-sm text-muted-foreground leading-relaxed">
+                  {loc.note}
+                </p>
+
+                {active ? (
+                  <div className="mt-5 space-y-2">
+                    {["Centro", "Zona Norte", "Equipetrol"].map((zone) => (
+                      <div
+                        key={zone}
+                        className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm text-foreground/80 border border-border"
+                      >
+                        <MapPin className="h-3.5 w-3.5 text-sage" />
+                        Santa Cruz · {zone}
+                      </div>
+                    ))}
+                    <p className="pt-1 text-xs text-muted-foreground">
+                      Direcciones exactas próximamente con Google Maps.
+                    </p>
+                  </div>
+                ) : (
+                  <Button
+                    onClick={() => openModal(loc.city)}
+                    className="mt-5 w-full bg-terracotta text-terracotta-foreground hover:bg-terracotta/90"
+                  >
+                    <Bell className="h-4 w-4" />
+                    Avísame cuando llegue
+                  </Button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Shipping banner */}
+        <div className="mt-10 overflow-hidden rounded-3xl border border-border bg-beige/40">
+          <div className="grid items-center gap-6 p-6 md:grid-cols-[auto_1fr_auto] md:p-8">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-terracotta/10 text-terracotta">
+              <Truck className="h-7 w-7" />
+            </span>
+            <div>
+              <h3 className="font-serif text-xl font-semibold text-foreground">
+                Envíos a todo el país
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                No esperes a que lleguemos a tu ciudad. Hacemos envíos
+                nacionales desde Santa Cruz a todo Bolivia.
+              </p>
+            </div>
+            <Button
+              asChild
+              variant="outline"
+              className="border-terracotta/40 text-terracotta hover:bg-terracotta/10 hover:text-terracotta"
+            >
+              <a
+                href="https://wa.me/59170000000"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultar envío
+              </a>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

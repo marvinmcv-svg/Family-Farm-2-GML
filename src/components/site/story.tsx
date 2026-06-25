@@ -1,0 +1,102 @@
+import { Heart, ShieldCheck, Sprout } from "lucide-react";
+import { BRAND } from "@/lib/content";
+
+const PILLARS = [
+  {
+    icon: Heart,
+    title: "Amor de familia",
+    text: "Cada galleta nace en la cocina de Sandra, en Santa Cruz, con la misma receta que prepara para los suyos.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Estándares estrictos",
+    text: "Sin gluten, sin lactosa, 100% vegano. No transamos en lo que importa para tu cuerpo.",
+  },
+  {
+    icon: Sprout,
+    title: "Accesible e inclusiva",
+    text: "Un snack para toda la familia: sin fatiga de decisión, una porción perfecta para compartir.",
+  },
+];
+
+export function Story() {
+  return (
+    <section
+      id="filosofia"
+      className="relative py-20 md:py-28 bg-background"
+      aria-label="Nuestra filosofía"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          {/* Image */}
+          <div className="relative order-2 lg:order-1">
+            <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-border">
+              <img
+                src="/images/about.png"
+                alt="Cocina familiar en Santa Cruz donde se preparan las galletas de arroz Family Farm Bolivia"
+                className="aspect-[4/5] w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            {/* Quote card */}
+            <div className="absolute -bottom-6 right-2 sm:right-6 max-w-xs rounded-2xl border border-border bg-card p-5 shadow-xl">
+              <p className="font-serif text-lg italic text-terracotta leading-snug">
+                “{BRAND.catchphrase}”
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                — {BRAND.founder}, fundadora
+              </p>
+            </div>
+          </div>
+
+          {/* Copy */}
+          <div className="order-1 lg:order-2 space-y-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-sage/40 bg-sage/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sage-foreground">
+              <Sprout className="h-3.5 w-3.5" />
+              Nuestra filosofía
+            </span>
+
+            <h2 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
+              Uncompromising{" "}
+              <span className="text-terracotta">Wellness.</span>
+            </h2>
+
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Family Farm Bolivia nace en la intersección entre el amor de
+              familia y los estándares de salud más estrictos. Creemos que un
+              snack puede ser delicioso, accesible e inclusivo, sin pedirte que
+              elijas entre sabor y bienestar.
+            </p>
+
+            <p className="text-base text-foreground/80 leading-relaxed">
+              Desde <strong className="text-foreground">{BRAND.base}</strong>,
+              Sandra Da Silva Straube convirtió una receta familiar en un
+              movimiento: snacks que alimentan estilos de vida conscientes,{" "}
+              <em>sin concesiones</em>.
+            </p>
+
+            {/* Pillars */}
+            <div className="grid gap-4 sm:grid-cols-3 pt-4">
+              {PILLARS.map((p) => (
+                <div
+                  key={p.title}
+                  className="rounded-2xl border border-border bg-beige/40 p-4 transition-shadow hover:shadow-md"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-terracotta/10 text-terracotta">
+                    <p.icon className="h-5 w-5" />
+                  </span>
+                  <h3 className="mt-3 font-serif text-base font-semibold text-foreground">
+                    {p.title}
+                  </h3>
+                  <p className="mt-1 text-sm text-muted-foreground leading-snug">
+                    {p.text}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
