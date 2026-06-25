@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Leaf, Wheat, MilkOff, Flame, ArrowRight } from "lucide-react";
+import { Leaf, Wheat, MilkOff, Flame, ShoppingBag, ArrowRight } from "lucide-react";
 import { useLeadStore } from "@/lib/lead-store";
 import { BRAND } from "@/lib/content";
 
@@ -40,7 +40,7 @@ export function Hero() {
             className="mx-auto lg:mx-0 w-fit gap-2 border-terracotta/30 bg-card/60 text-terracotta backdrop-blur"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-sage animate-pulse" />
-            {BRAND.concept} Wellness sin concesiones.
+            {BRAND.tagline} Galletas de arroz, hechas en Santa Cruz.
           </Badge>
 
           <h1 className="font-serif text-4xl font-bold leading-[1.1] text-foreground sm:text-5xl lg:text-6xl text-balance">
@@ -64,9 +64,9 @@ export function Hero() {
               size="lg"
               className="bg-terracotta text-terracotta-foreground hover:bg-terracotta/90 shadow-md"
             >
-              <a href="#productos">
-                Conoce los 3 sabores
-                <ArrowRight className="h-4 w-4" />
+              <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer">
+                <ShoppingBag className="h-4 w-4" />
+                Pedir ahora
               </a>
             </Button>
             <Button
@@ -75,7 +75,10 @@ export function Hero() {
               variant="outline"
               className="border-terracotta/40 text-terracotta hover:bg-terracotta/10 hover:text-terracotta"
             >
-              <a href="#recetas">Ver recetas</a>
+              <a href="#productos">
+                Ver productos
+                <ArrowRight className="h-4 w-4" />
+              </a>
             </Button>
           </div>
 
@@ -93,16 +96,27 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Hero image */}
+        {/* Hero video — real sunset snack moment */}
         <div className="relative">
-          <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl shadow-2xl ring-1 ring-border">
-            <img
-              src="/images/hero.png"
-              alt="Galletas de arroz Family Farm Bolivia con frutas frescas y miel sobre una mesa rústica"
+          <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl shadow-2xl ring-1 ring-border bg-beige/40">
+            <video
+              src="/images/sunset-snack.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster="/images/idea-dinner.jpg"
+              aria-label="Video de galletas de arroz Family Farm al atardecer"
               className="h-full w-full object-cover"
-              loading="eager"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+              <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white/25">
+                <span className="ml-0.5 h-0 w-0 border-y-[3px] border-l-[5px] border-y-transparent border-l-white" />
+              </span>
+              Cuando cae la tarde…
+            </span>
           </div>
           {/* Floating stat card */}
           <div className="absolute -bottom-5 -left-2 sm:left-4 hidden sm:block">
@@ -120,7 +134,7 @@ export function Hero() {
           <div className="absolute -top-4 -right-2 sm:right-4">
             <div className="rounded-2xl border border-border bg-card/95 p-3 shadow-xl backdrop-blur">
               <p className="text-xs font-semibold text-sage uppercase tracking-wide">
-                20 galletas
+                110 g
               </p>
               <p className="text-[11px] text-muted-foreground">por bolsa</p>
             </div>
@@ -135,7 +149,7 @@ export function Hero() {
           <span className="hidden sm:inline text-border">•</span>
           <button
             onClick={() => openModal()}
-            className="font-semibold text-terracotta hover:underline underline-offset-4"
+            className="font-semibold text-terracotta hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 rounded"
           >
             La Paz & Cochabamba: ¡próximamente! Avísame →
           </button>

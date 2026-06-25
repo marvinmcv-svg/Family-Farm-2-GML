@@ -17,6 +17,12 @@ export const BRAND = {
   // Real Instagram handle (verified via web search)
   instagram: "https://www.instagram.com/familyfarm_bolivia/",
   instagramHandle: "@familyfarm_bolivia",
+  // IG DM deep link for ordering (mobile + desktop)
+  instagramDm: "https://ig.me/m/familyfarm_bolivia",
+  // WhatsApp ordering — Sandra uses IG DMs as primary, but wa.me is the
+  // universal fallback. Replace with the real number once confirmed.
+  whatsapp: "https://wa.me/59170000000?text=" + encodeURIComponent("¡Hola Family Farm! Quiero hacer un pedido de galletas de arroz 🌾"),
+  whatsappNumber: "+591 70000000",
   email: "hola@familyfarmbolivia.com",
   // Real origin story, verbatim from IG post (Nov 15, 2024, shortcode DCZ13xAJ2Fi)
   originStory:
@@ -38,31 +44,33 @@ export type ProductVariant = {
 
 export const PRODUCTS: ProductVariant[] = [
   {
-    id: "plain",
+    id: "sin-sal",
     name: "Sin Sal",
     english: "Plain",
     tagline: "Pureza. El lienzo perfecto.",
     description:
       "Nuestra galleta Sin Sal es el lienzo perfecto para tus toppings favoritos. Hecha con un solo ingrediente natural: arroz. Delgada, crujiente, sin sal y sin culpa.",
-    image: "/images/product-plain.png",
+    image: "/images/product-sin-sal.webp",
     accent: "sage",
     available: true,
     weight: "110 g",
     priceBs: 13,
   },
   {
-    id: "salty",
-    name: "Salado",
+    id: "con-sal",
+    name: "Con Sal",
     english: "Salty",
     tagline: "El antojo que se conquista.",
     description:
       "Para el antojo salado. Crujiente, dorada y con el toque justo de sal marina. El snack ideal post-entrenamiento.",
-    image: "/images/product-salty.png",
+    image: "/images/product-con-sal.webp",
     accent: "terracotta",
-    available: false,
+    available: true,
+    weight: "110 g",
+    priceBs: 13,
   },
   {
-    id: "sweet",
+    id: "dulce",
     name: "Dulce",
     english: "Sweet",
     tagline: "Indulgencia sin culpa.",

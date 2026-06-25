@@ -1,4 +1,4 @@
-import { Leaf, Instagram, Mail, MapPin, Truck } from "lucide-react";
+import { Leaf, Instagram, Mail, MapPin, Truck, MessageCircle } from "lucide-react";
 import { BRAND } from "@/lib/content";
 
 export function Footer() {
@@ -30,18 +30,27 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
+                href={BRAND.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hacer un pedido por WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background hover:bg-green-500 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
+              >
+                <MessageCircle className="h-5 w-5" />
+              </a>
+              <a
                 href={BRAND.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram de Family Farm Bolivia"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background hover:bg-terracotta hover:text-terracotta-foreground transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background hover:bg-terracotta hover:text-terracotta-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
               >
                 <Instagram className="h-5 w-5" />
               </a>
               <a
                 href={`mailto:${BRAND.email}`}
                 aria-label="Correo de contacto"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background hover:bg-terracotta hover:text-terracotta-foreground transition-colors"
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-background/10 text-background hover:bg-terracotta hover:text-terracotta-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
               >
                 <Mail className="h-5 w-5" />
               </a>

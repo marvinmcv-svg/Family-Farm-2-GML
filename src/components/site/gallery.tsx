@@ -81,10 +81,11 @@ export function Gallery() {
             href={BRAND.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-0 sm:ml-auto inline-flex items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-terracotta-foreground shadow-sm transition-colors hover:bg-terracotta/90"
+            aria-label="Ver más recetas en Instagram de Family Farm Bolivia"
+            className="ml-0 sm:ml-auto inline-flex items-center gap-2 rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-terracotta-foreground shadow-sm transition-colors hover:bg-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
           >
             <Instagram className="h-4 w-4" />
-            Ver más
+            Ver más en Instagram
           </a>
         </div>
       </div>

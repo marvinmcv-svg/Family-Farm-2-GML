@@ -96,7 +96,7 @@ export function Nutrition() {
                 title: "Fitness Local",
                 profile: "Profesional joven en Santa Cruz",
                 pain: "Snacks GF/LF aburridos o difíciles de encontrar.",
-                solution: "Crujiente y portable. Sabor Salado para el antojo post-entreno.",
+                solution: "Crujiente y portable. Sabor Con Sal para el antojo post-entreno.",
               },
               {
                 title: "Papá/Mamá Consciente",

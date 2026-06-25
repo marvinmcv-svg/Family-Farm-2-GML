@@ -87,11 +87,11 @@ export function FindUs() {
                         className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm text-foreground/80 border border-border"
                       >
                         <MapPin className="h-3.5 w-3.5 text-sage" />
-                        Santa Cruz · {store}
+                        {store}
                       </div>
                     ))}
                     <p className="pt-1 text-xs text-muted-foreground">
-                      También en Hipermaxi y Farmacorp. Direcciones exactas próximamente.
+                      Tiendas saludables en Santa Cruz. También en Hipermaxi y Farmacorp (abajo).
                     </p>
                   </div>
                 ) : (
@@ -123,13 +123,13 @@ export function FindUs() {
                 href={r.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-md hover:border-terracotta/40"
+                className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-4 transition-all hover:shadow-md hover:border-terracotta/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2"
               >
                 <div>
                   <p className="font-serif text-lg font-bold text-foreground">{r.name}</p>
                   <p className="text-xs text-muted-foreground">{r.branch}</p>
                   <p className="mt-1 text-sm font-semibold text-terracotta">
-                    Bs {r.priceBs.toFixed(2)}
+                    Bs {r.priceBs.toFixed(2).replace(".00", "")}
                   </p>
                 </div>
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-beige text-foreground/60 transition-colors group-hover:bg-terracotta group-hover:text-terracotta-foreground">
@@ -156,21 +156,21 @@ export function FindUs() {
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 No esperes a que lleguemos a tu ciudad. Hacemos envíos nacionales
-                desde Santa Cruz a todo Bolivia. Escríbenos por Instagram para
-                coordinar tu pedido.
+                desde Santa Cruz a todo Bolivia. Pide ahora por WhatsApp y
+                coordinamos la entrega.
               </p>
             </div>
             <Button
               asChild
-              variant="outline"
-              className="border-terracotta/40 text-terracotta hover:bg-terracotta/10 hover:text-terracotta"
+              className="bg-terracotta text-terracotta-foreground hover:bg-terracotta/90"
             >
               <a
-                href={BRAND.instagram}
+                href={BRAND.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pedir por Instagram
+                <ShoppingBag className="h-4 w-4" />
+                Pedir ahora
               </a>
             </Button>
           </div>

@@ -4,8 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetClose } from "@/components/ui/sheet";
-import { Menu, Leaf } from "lucide-react";
-import { useLeadStore } from "@/lib/lead-store";
+import { Menu, Leaf, ShoppingBag } from "lucide-react";
 import { BRAND } from "@/lib/content";
 
 const NAV_LINKS = [
@@ -18,7 +17,6 @@ const NAV_LINKS = [
 
 export function Header() {
   const [scrolled, setScrolled] = React.useState(false);
-  const { openModal } = useLeadStore();
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -57,20 +55,20 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-foreground/80 hover:text-terracotta transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:h-0.5 after:w-0 after:bg-terracotta after:transition-all hover:after:w-full"
+              className="text-sm font-medium text-foreground/80 hover:text-terracotta transition-colors relative after:absolute after:bottom-[-6px] after:left-0 after:h-0.5 after:w-0 after:bg-terracotta after:transition-all hover:after:w-full focus-visible:outline-none focus-visible:text-terracotta focus-visible:after:w-full"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Desktop CTA */}
+        {/* Desktop CTA — order now */}
         <div className="hidden md:flex items-center gap-3">
-          <Button
-            onClick={() => openModal()}
-            className="bg-terracotta text-terracotta-foreground hover:bg-terracotta/90 shadow-sm"
-          >
-            Quiero ser aviso
+          <Button asChild className="bg-terracotta text-terracotta-foreground hover:bg-terracotta/90 shadow-sm">
+            <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer">
+              <ShoppingBag className="h-4 w-4" />
+              Pedir ahora
+            </a>
           </Button>
         </div>
 
@@ -104,11 +102,11 @@ export function Header() {
             </nav>
             <div className="mt-6 border-t border-border pt-6">
               <SheetClose asChild>
-                <Button
-                  onClick={() => openModal()}
-                  className="w-full bg-terracotta text-terracotta-foreground hover:bg-terracotta/90"
-                >
-                  Quiero ser aviso
+                <Button asChild className="w-full bg-terracotta text-terracotta-foreground hover:bg-terracotta/90">
+                  <a href={BRAND.whatsapp} target="_blank" rel="noopener noreferrer">
+                    <ShoppingBag className="h-4 w-4" />
+                    Pedir ahora
+                  </a>
                 </Button>
               </SheetClose>
               <p className="mt-4 text-xs text-muted-foreground text-center">

@@ -8,6 +8,7 @@ import { Gallery } from "@/components/site/gallery";
 import { FindUs } from "@/components/site/find-us";
 import { Footer } from "@/components/site/footer";
 import { LeadModal } from "@/components/site/lead-modal";
+import { WhatsAppWidget } from "@/components/site/whatsapp-widget";
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       </main>
       <Footer />
       <LeadModal />
+      <WhatsAppWidget />
     </div>
   );
 }

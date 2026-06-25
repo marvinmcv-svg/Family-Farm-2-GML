@@ -1,6 +1,10 @@
+"use client";
+
 import { PRODUCTS } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
-import { Check, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Check, Sparkles, ShoppingBag, Bell } from "lucide-react";
+import { useLeadStore } from "@/lib/lead-store";
 
 const accentMap: Record<
   string,
@@ -16,7 +20,7 @@ const accentMap: Record<
     ring: "hover:ring-terracotta/40",
     chip: "bg-terracotta/15 text-terracotta",
     dot: "bg-terracotta",
-    label: "Salado",
+    label: "Con Sal",
   },
   caramel: {
     ring: "hover:ring-amber-400/40",
@@ -40,12 +44,11 @@ export function Products() {
             Una porción perfecta
           </span>
           <h2 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
-            Tres sabores. Cero fatiga de decisión.
+            Sin Sal, Con Sal y Dulce. Una porción perfecta.
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Una sola presentación, una porción perfecta. Elige tu estado de
-            ánimo: pureza, antojo o indulgencia. Todas veganas, sin gluten y sin
-            lactosa.
+            Una sola presentación de 110 g. Elige tu estado de ánimo: pureza,
+            antojo o indulgencia. Todas veganas, sin gluten y sin lactosa.
           </p>
         </div>
 
@@ -164,14 +167,16 @@ export function Products() {
                       </Badge>
                     ))}
                   </div>
+
                   {product.available ? (
-                    <p className="mt-4 text-xs text-muted-foreground">
-                      Bolsa de {product.weight} · <span className="font-semibold text-terracotta">Bs {product.priceBs?.toFixed(0)}</span> · 20 galletas
-                    </p>
+                    <>
+                      <p className="mt-4 text-xs text-muted-foreground">
+                        Bolsa de {product.weight} · <span className="font-semibold text-terracotta">Bs {product.priceBs}</span> · 20 galletas
+                      </p>
+                      <OrderButton flavor={product.name} className="mt-4" />
+                    </>
                   ) : (
-                    <p className="mt-4 text-xs text-muted-foreground">
-                      En desarrollo · {`0${i + 1}`}
-                    </p>
+                    <ComingSoonButton flavor={product.name} />
                   )}
                 </div>
               </article>
@@ -180,5 +185,33 @@ export function Products() {
         </div>
       </div>
     </section>
+  );
+}
+
+function OrderButton({ flavor, className }: { flavor: string; className?: string }) {
+  const msg = encodeURIComponent(
+    `¡Hola Family Farm! Quiero pedir galletas de arroz sabor ${flavor} 🌾`
+  );
+  return (
+    <Button asChild className={`bg-terracotta text-terracotta-foreground hover:bg-terracotta/90 ${className ?? ""}`}>
+      <a href={`https://wa.me/59170000000?text=${msg}`} target="_blank" rel="noopener noreferrer">
+        <ShoppingBag className="h-4 w-4" />
+        Pedir ahora
+      </a>
+    </Button>
+  );
+}
+
+function ComingSoonButton({ flavor }: { flavor: string }) {
+  const { openModal } = useLeadStore();
+  return (
+    <Button
+      onClick={() => openModal()}
+      variant="outline"
+      className="mt-4 border-terracotta/40 text-terracotta hover:bg-terracotta/10 hover:text-terracotta"
+    >
+      <Bell className="h-4 w-4" />
+      Avísame cuando esté
+    </Button>
   );
 }
