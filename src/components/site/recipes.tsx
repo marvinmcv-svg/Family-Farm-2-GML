@@ -34,7 +34,7 @@ export function Recipes() {
               <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={recipe.image}
-                  alt={`Receta: ${recipe.title}`}
+                  alt={recipe.imageAlt}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />

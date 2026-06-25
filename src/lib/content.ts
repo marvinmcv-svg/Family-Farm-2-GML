@@ -10,6 +10,11 @@ export const BRAND = {
   instagram: "https://instagram.com/familyfarmbolivia",
   instagramHandle: "@familyfarmbolivia",
   email: "hola@familyfarmbolivia.com",
+  // Real brand origin: Sandra's child had a milk-protein allergy, which
+  // inspired a snack that the whole family — not just the allergic child —
+  // could safely enjoy.
+  originStory:
+    "La historia de Family Farm comenzó con nuestro pequeño aventurero. Cuando descubrimos que tenía alergia a la proteína de la leche, busquémos un snack que toda la familia pudiera compartir: sin lactosa, sin gluten, 100% vegano. Esa receta, nacida del amor de madre, se convirtió en Family Farm Bolivia.",
 } as const;
 
 export type ProductVariant = {
@@ -61,6 +66,7 @@ export type Recipe = {
   subtitle: string;
   description: string;
   image: string;
+  imageAlt: string;
   base: string;
   toppings: string[];
   prepTime: string;
@@ -73,7 +79,9 @@ export const RECIPES: Recipe[] = [
     subtitle: "The Antioxidant Blast",
     description:
       "¿Antojo de dulce sin culpa? Nuestra galleta Sin Sal es el lienzo perfecto. Capa de queso crema, frutas frescas y un toque de miel. Solo 18 calorías por base. ¡Pura energía!",
-    image: "/images/recipe-1.png",
+    image: "/images/idea-dessert-1.jpg",
+    imageAlt:
+      "Galleta de arroz Sin Sal cubierta con fresas, arándanos y un hilo de miel",
     base: "Galleta Sin Sal + Queso crema (sin lactosa)",
     toppings: ["Fresas frescas en rodajas", "Arándanos", "Hilo de miel o agave"],
     prepTime: "2 min",
@@ -84,7 +92,9 @@ export const RECIPES: Recipe[] = [
     subtitle: "Grandma's Breakfast Crunch",
     description:
       "Manjear no tiene que ser pecado. Te mostramos cómo transformar nuestra galletita de arroz en un postre o desayuno lleno de fibra y sabor.",
-    image: "/images/recipe-2.png",
+    image: "/images/idea-transform.jpg",
+    imageAlt:
+      "Galleta de arroz con rodajas de manzana, granola, pasas y miel",
     base: "Galleta Sin Sal + Queso crema",
     toppings: ["Manzana en rodajas finas", "Pasas", "Granola", "Miel"],
     prepTime: "3 min",
@@ -95,7 +105,9 @@ export const RECIPES: Recipe[] = [
     subtitle: "The 3-Minute Platter",
     description:
       "Cuando vienen visitas y no sabes qué ofrecer... ¡Family Farm al rescate! Tres combinaciones dulces, saludables y listas en 3 minutos. Sin gluten, sin lactosa, 100% deliciosas.",
-    image: "/images/recipe-3.png",
+    image: "/images/recipe-platter.jpg",
+    imageAlt:
+      "Tabla con tres galletas de arroz decoradas con frutas, granola y miel",
     base: "Tres galletas Sin Sal",
     toppings: [
       "Fresa y miel",
@@ -171,3 +183,62 @@ export const LOCATIONS: Location[] = [
 ];
 
 export const COMING_SOON_CITIES = ["La Paz", "Cochabamba"];
+
+// Gallery / social inspiration — real Instagram-style snack ideas
+// (a mix of sweet & savory combos on the rice crackers)
+export type GalleryItem = {
+  id: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+  tag: "Dulce" | "Salado";
+  emoji: string;
+};
+
+export const GALLERY: GalleryItem[] = [
+  {
+    id: "frescura",
+    image: "/images/recipe-strawberry.jpg",
+    imageAlt:
+      "Galleta de arroz con fresas jugosas, arándanos y miel",
+    caption: "Un toque de frescura para alegrar tu día",
+    tag: "Dulce",
+    emoji: "🍓",
+  },
+  {
+    id: "postre-saludable",
+    image: "/images/idea-dessert-2.jpg",
+    imageAlt:
+      "Galleta de arroz con manzana, granola, pasas y miel como postre saludable",
+    caption: "Postre saludable o snack perfecto en minutos",
+    tag: "Dulce",
+    emoji: "🍎",
+  },
+  {
+    id: "desayuno-salado",
+    image: "/images/recipe-breakfast.jpg",
+    imageAlt:
+      "Galleta de arroz con palta, tomates secos y brotes para un desayuno salado",
+    caption: "¿No sabés qué desayunar? Una receta que cambiará tu mañana",
+    tag: "Salado",
+    emoji: "🥑",
+  },
+  {
+    id: "salmon-guac",
+    image: "/images/idea-savory.jpg",
+    imageAlt:
+      "Galletas de arroz con guacamole, salmón y hierbas",
+    caption: "Reto para los amantes del snack: palta y salmón",
+    tag: "Salado",
+    emoji: "🐠",
+  },
+  {
+    id: "uchuva",
+    image: "/images/idea-uchuva.jpg",
+    imageAlt:
+      "Galleta de arroz con queso crema y mermelada de uchuva",
+    caption: "Galletas de arroz con mermelada de uchuva. ¡El balance perfecto!",
+    tag: "Dulce",
+    emoji: "🌾",
+  },
+];

@@ -49,6 +49,47 @@ export function Products() {
           </p>
         </div>
 
+        {/* Featured product banner — real packaged product */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+          <div className="grid items-center gap-0 md:grid-cols-2">
+            <div className="relative aspect-[4/3] md:aspect-auto md:h-full min-h-[280px] overflow-hidden bg-beige/40">
+              <img
+                src="/images/product-intro.jpg"
+                alt="Paquete de galletas de arroz Family Farm en la mano"
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div className="p-6 md:p-10 space-y-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-sage/40 bg-sage/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sage-foreground">
+                Delgadas · Crujientes · Sin culpa
+              </span>
+              <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground leading-tight">
+                El snack que estabas esperando
+              </h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Nuestras galletas de arroz de Family Farm son delgadas, crujientes
+                y hechas con ingredientes simples. Veganas, sin gluten y sin
+                lactosa, para que comas sin culpa en cualquier momento del día.
+              </p>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <div>
+                  <p className="font-serif text-2xl font-bold text-terracotta">18</p>
+                  <p className="text-xs text-muted-foreground">cal/galleta</p>
+                </div>
+                <div className="border-l border-border pl-4">
+                  <p className="font-serif text-2xl font-bold text-terracotta">20</p>
+                  <p className="text-xs text-muted-foreground">galletas/bolsa</p>
+                </div>
+                <div className="border-l border-border pl-4">
+                  <p className="font-serif text-2xl font-bold text-sage-foreground">3</p>
+                  <p className="text-xs text-muted-foreground">sabores</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Product grid */}
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {PRODUCTS.map((product, i) => {

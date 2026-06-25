@@ -73,6 +73,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#galeria" className="text-background/70 hover:text-terracotta transition-colors">
+                  Galería
+                </a>
+              </li>
+              <li>
                 <a href="#encuentranos" className="text-background/70 hover:text-terracotta transition-colors">
                   Encuéntranos
                 </a>

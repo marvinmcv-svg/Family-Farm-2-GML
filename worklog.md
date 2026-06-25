@@ -46,3 +46,33 @@ Stage Summary:
 - Website COMPLETE and browser-verified. Dev server running on port 3000 (stable, next-server PID active).
 - All 12 todos done. Production-ready single-page brand site for Family Farm Bolivia.
 - Key deliverables: brand theme (Playfair+Inter, terracotta/beige/sage palette), SEO metadata (es_BO, keywords), 8 AI-generated brand images, 7 content sections, Prisma Lead model + /api/leads (POST create + GET counts), Coming-Soon email capture modal for La Paz & Cochabamba, sticky footer, fully responsive.
+
+---
+Task ID: M1
+Agent: orchestrator (main)
+Task: Allocate user-uploaded media (9/10 Instagram-style brand photos) across the site
+
+Work Log:
+- Listed 10 uploaded files in /home/z/my-project/upload/ (3 are a "Postre saludable" series)
+- Copied all to public/images/ with clean names: origin-story.jpg, product-intro.jpg, recipe-breakfast.jpg, idea-savory.jpg, idea-uchuva.jpg, idea-transform.jpg, recipe-platter.jpg, idea-dessert-1.jpg, idea-dessert-2.jpg, recipe-strawberry.jpg
+- Analyzed all 10 images with VLM (2 batches) to confirm ACTUAL content (filenames were truncated/emoji-heavy). Key finding: recipe-breakfast.jpg is actually SAVORY (avocado/tomato), not sweet.
+- Final allocation (VLM-confirmed content matching):
+  * Story section: origin-story.jpg (real founder origin — child with milk-protein allergy) replacing AI about.png; added origin-story narrative box + BRAND.originStory constant
+  * Products section: product-intro.jpg as new featured banner ("El snack que estabas esperando") with real packaged product + stats
+  * Recipes (3 matched): idea-dessert-1.jpg (strawberry/blueberry/honey -> Antioxidante), idea-transform.jpg (apple/raisin/granola/honey -> Abuela), recipe-platter.jpg (3-cracker platter -> Tabla 3 Min)
+  * NEW Gallery section: 5 remaining images (recipe-strawberry, idea-dessert-2, recipe-breakfast [savory], idea-savory [salmon/guac], idea-uchuva [goldenberry jam]) with Dulce/Salado tags + Instagram CTA
+- Added imageAlt fields to Recipe type + all recipes; updated Story/Products/Recipes components to use real photos + alt text
+- Created Gallery component (responsive grid 2/3/5 cols, hover zoom, tag chips, captions, Instagram CTA)
+- Added Gallery to page.tsx (between Recipes and Find Us) + nav link in header (desktop + mobile sheet) + footer Explora list
+- Removed now-unused AI images: about.png, recipe-1/2/3.png
+- Cleaned eslint-disable warnings; lint passes clean (0 errors, 0 warnings)
+- Verification (Agent Browser + VLM):
+  * All 8 sections render (incl. new "Galería de inspiración"); 14 images on page
+  * Investigated 2 images flagged naturalWidth=0: confirmed FALSE POSITIVE from loading="lazy" (below-fold images not fetched until scroll). After full page scroll, 0 broken images. Files are valid (PIL verify OK, HTTP 200, correct content-type). Re-encoded idea-uchuva/idea-savory with sharp for safety.
+  * VLM confirmed: Story (real child photo + origin box + 3 pillars), Products (real packaged product banner), Gallery (5 photos, Dulce/Salado tags, captions, Instagram CTA, no issues)
+  * No page/console errors; mobile + desktop responsive
+
+Stage Summary:
+- All 10 user-uploaded media files allocated across Story (1), Products (1), Recipes (3), and a new Gallery section (5). No media left unused.
+- Site now uses authentic brand photography (real origin story, real packaged product, real recipe photos, real social snack ideas) instead of AI placeholders.
+- Dev server stable on port 3000, lint clean, browser-verified.

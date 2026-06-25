@@ -4,6 +4,7 @@ import { Story } from "@/components/site/story";
 import { Products } from "@/components/site/products";
 import { Nutrition } from "@/components/site/nutrition";
 import { Recipes } from "@/components/site/recipes";
+import { Gallery } from "@/components/site/gallery";
 import { FindUs } from "@/components/site/find-us";
 import { Footer } from "@/components/site/footer";
 import { LeadModal } from "@/components/site/lead-modal";
@@ -18,6 +19,7 @@ export default function Home() {
         <Products />
         <Nutrition />
         <Recipes />
+        <Gallery />
         <FindUs />
       </main>
       <Footer />

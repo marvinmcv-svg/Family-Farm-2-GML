@@ -32,8 +32,8 @@ export function Story() {
           <div className="relative order-2 lg:order-1">
             <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-border">
               <img
-                src="/images/about.png"
-                alt="Cocina familiar en Santa Cruz donde se preparan las galletas de arroz Family Farm Bolivia"
+                src="/images/origin-story.jpg"
+                alt="El pequeño aventurero que inspiró Family Farm Bolivia: un niño descubriendo las galletas de arroz en su sillita"
                 className="aspect-[4/5] w-full object-cover"
                 loading="lazy"
               />
@@ -53,7 +53,7 @@ export function Story() {
           <div className="order-1 lg:order-2 space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full border border-sage/40 bg-sage/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-sage-foreground">
               <Sprout className="h-3.5 w-3.5" />
-              Nuestra filosofía
+              Nuestra historia
             </span>
 
             <h2 className="font-serif text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
@@ -61,22 +61,25 @@ export function Story() {
               <span className="text-terracotta">Wellness.</span>
             </h2>
 
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            {/* Origin story */}
+            <div className="rounded-2xl border border-terracotta/20 bg-terracotta/5 p-5">
+              <p className="text-sm font-semibold uppercase tracking-wider text-terracotta">
+                Cómo empezó todo
+              </p>
+              <p className="mt-2 text-base text-foreground/90 leading-relaxed">
+                {BRAND.originStory}
+              </p>
+            </div>
+
+            <p className="text-base text-muted-foreground leading-relaxed">
               Family Farm Bolivia nace en la intersección entre el amor de
               familia y los estándares de salud más estrictos. Creemos que un
               snack puede ser delicioso, accesible e inclusivo, sin pedirte que
               elijas entre sabor y bienestar.
             </p>
 
-            <p className="text-base text-foreground/80 leading-relaxed">
-              Desde <strong className="text-foreground">{BRAND.base}</strong>,
-              Sandra Da Silva Straube convirtió una receta familiar en un
-              movimiento: snacks que alimentan estilos de vida conscientes,{" "}
-              <em>sin concesiones</em>.
-            </p>
-
             {/* Pillars */}
-            <div className="grid gap-4 sm:grid-cols-3 pt-4">
+            <div className="grid gap-4 sm:grid-cols-3 pt-2">
               {PILLARS.map((p) => (
                 <div
                   key={p.title}

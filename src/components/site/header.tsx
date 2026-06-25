@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { href: "#filosofia", label: "Filosofía" },
   { href: "#productos", label: "Productos" },
   { href: "#recetas", label: "Recetas" },
+  { href: "#galeria", label: "Galería" },
   { href: "#encuentranos", label: "Encuéntranos" },
 ];
 
