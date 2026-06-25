@@ -129,3 +129,38 @@ Stage Summary:
 - Artifacts: scrape/compiled-data.json (full structured data + sources), scrape/*.json (raw search/page-reader outputs), updated site content throughout.
 - Site now accurately reflects the real brand: tagline "Come sin culpa", single-ingredient (arroz) product, cow's-milk-allergy origin story, real Santa Cruz points of sale (Macarena/Greenhouse/Zucchini) + retailers (Hipermaxi Bs 13 / Farmacorp Bs 13.50), 110g bags, founder @sandrids.
 - Dev server stable, lint clean, browser-verified.
+
+---
+Task ID: U1
+Agent: orchestrator (main)
+Task: Upload new Instagram media — allocate where best suited
+
+Work Log:
+- User uploaded 14 files (9 images + duplicates from prior turns). Hash-compared (md5) upload/ vs public/images/ to identify genuinely NEW assets.
+- Found 5 genuinely new assets (rest were duplicates already placed):
+  1. idea-dinner.jpg — 🌙 "¿No sabes que cenar?" DINNER scene (NEW theme/use-case)
+  2. recipe-breakfast-v3.jpg — breakfast variant (better-lit, multi-item)
+  3. recipe-breakfast-v2.jpg — breakfast variant (alt angle)
+  4. idea-savory-hires.jpg — salmon/guac higher-res (185KB vs re-encoded 107KB)
+  5. origin-story.mp4 — origin story VIDEO (2.4MB, NEW media type)
+- VLM-analyzed dinner + 3 breakfast variants: dinner = savory (cured meat, poached egg, microgreens); breakfast-v3 voted most appetizing (bacon, eggs, avocado, multi-item).
+- Re-encoded new images with sharp (baseline JPEG, avoid progressive-JPEG decode issue). Replaced idea-savory.jpg with hi-res version; replaced recipe-breakfast.jpg with v3 (best-lit). Cleaned up v2/v3 temp files.
+- Allocations:
+  * DINNER image → added as 6th Gallery item, new tag "Cena" (🌙), caption "¿No sabés qué cenar? La solución perfecta después de un día largo"
+  * BREAKFAST v3 → replaced gallery breakfast image (better visual); updated alt text to match (tocino, huevos revueltos, palta)
+  * SALMON hi-res → replaced idea-savory.jpg (sharper, 209KB)
+  * ORIGIN VIDEO (.mp4) → Story section: replaced static <img> with <video autoPlay muted loop playsInline> using origin-story.jpg as poster; added "Nuestra historia" play badge overlay
+- Extended GalleryItem tag type: "Dulce" | "Salado" | "Cena" (3rd tag). Gallery grid updated lg:grid-cols-6 for 6 items. Cena tag styled charcoal (bg-foreground/85) to distinguish from sage(Dulce)/terracotta(Salado).
+- Updated gallery intro copy: "para el desayuno, el snack o la cena. a toda hora."
+- Verification (Agent Browser):
+  * Video: readyState=4 (loaded), videoWidth=720, serves HTTP 206 video/mp4 (range requests OK). Poster shows instantly.
+  * Gallery: 6 figures, all 6 images loaded (1080px each), dinner item + "Cena" tag + "¿No sabés qué cenar?" caption confirmed in DOM
+  * Breakfast (v3) + salmon (hi-res) both loaded
+  * No page/console errors; lint clean (0 errors/warnings)
+  * VLM confirmed: Story video poster + origin quote verbatim; Gallery 3 tags (Dulce/Salado/Cena), no broken images
+
+Stage Summary:
+- All 5 new assets allocated: dinner→Gallery (new Cena tag), breakfast v3→Gallery (upgrade), salmon hi-res→Gallery (upgrade), origin video→Story section (autoplay muted loop).
+- 9 duplicate uploads recognized & skipped (already placed in prior turns).
+- Site now has: motion/video in Story section, 6-item day-part Gallery (Dulce/Salado/Cena), higher-res imagery.
+- Dev server stable, lint clean, browser-verified.

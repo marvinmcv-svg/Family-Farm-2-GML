@@ -19,15 +19,20 @@ export function Gallery() {
             Una galleta, infinitas combinaciones
           </h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Dulces o saladas, para el desayuno o el antojo de la tarde. Así es
-            como nuestra comunidad disfruta Family Farm todos los días.
+            Dulces o saladas, para el desayuno, el snack o la cena. Así es como
+            nuestra comunidad disfruta Family Farm a toda hora.
           </p>
         </div>
 
-        {/* Gallery grid — 5 real social photos */}
-        <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-5">
+        {/* Gallery grid — real social photos (sweet, savory & dinner ideas) */}
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-6">
           {GALLERY.map((item) => {
-            const isSavory = item.tag === "Salado";
+            const tagStyle =
+              item.tag === "Salado"
+                ? "bg-terracotta/85 text-white"
+                : item.tag === "Cena"
+                ? "bg-foreground/85 text-background"
+                : "bg-sage/85 text-sage-foreground";
             return (
               <figure
                 key={item.id}
@@ -43,11 +48,7 @@ export function Gallery() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                   {/* Tag chip */}
                   <span
-                    className={`absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur ${
-                      isSavory
-                        ? "bg-terracotta/85 text-white"
-                        : "bg-sage/85 text-sage-foreground"
-                    }`}
+                    className={`absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur ${tagStyle}`}
                   >
                     {item.emoji} {item.tag}
                   </span>

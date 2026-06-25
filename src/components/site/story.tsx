@@ -28,15 +28,26 @@ export function Story() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Image */}
+          {/* Video + photo — the real origin story */}
           <div className="relative order-2 lg:order-1">
-            <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-border">
-              <img
-                src="/images/origin-story.jpg"
-                alt="El pequeño aventurero que inspiró Family Farm Bolivia: un niño descubriendo las galletas de arroz en su sillita"
+            <div className="relative overflow-hidden rounded-3xl shadow-xl ring-1 ring-border bg-beige/40">
+              <video
+                src="/images/origin-story.mp4"
+                poster="/images/origin-story.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Video de la historia de Family Farm: el pequeño aventurero que inspiró las galletas de arroz"
                 className="aspect-[4/5] w-full object-cover"
-                loading="lazy"
               />
+              <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur">
+                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white/25">
+                  <span className="ml-0.5 h-0 w-0 border-y-[3px] border-l-[5px] border-y-transparent border-l-white" />
+                </span>
+                Nuestra historia
+              </span>
             </div>
             {/* Quote card */}
             <div className="absolute -bottom-6 right-2 sm:right-6 max-w-xs rounded-2xl border border-border bg-card p-5 shadow-xl">

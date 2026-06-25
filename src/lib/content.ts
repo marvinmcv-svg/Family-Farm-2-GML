@@ -231,7 +231,7 @@ export type GalleryItem = {
   image: string;
   imageAlt: string;
   caption: string;
-  tag: "Dulce" | "Salado";
+  tag: "Dulce" | "Salado" | "Cena";
   emoji: string;
 };
 
@@ -258,7 +258,7 @@ export const GALLERY: GalleryItem[] = [
     id: "desayuno-salado",
     image: "/images/recipe-breakfast.jpg",
     imageAlt:
-      "Galleta de arroz con palta, tomates secos y brotes para un desayuno salado",
+      "Galletas de arroz con tocino, huevos revueltos, palta y brotes para un desayuno completo",
     caption: "¿No sabés qué desayunar? Una receta que cambiará tu mañana",
     tag: "Salado",
     emoji: "🥑",
@@ -280,5 +280,14 @@ export const GALLERY: GalleryItem[] = [
     caption: "Galletas de arroz con mermelada de uchuva. ¡El balance perfecto!",
     tag: "Dulce",
     emoji: "🌾",
+  },
+  {
+    id: "cena",
+    image: "/images/idea-dinner.jpg",
+    imageAlt:
+      "Galletas de arroz con jamón curado, huevo poché y brotes para una cena rápida",
+    caption: "¿No sabés qué cenar? La solución perfecta después de un día largo",
+    tag: "Cena",
+    emoji: "🌙",
   },
 ];
