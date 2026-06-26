@@ -1,8 +1,18 @@
 // Centralized brand content for Family Farm Bolivia
-
 // All brand data below is sourced from the real Instagram account
 // @familyfarm_bolivia and retail listings (Hipermaxi, Farmacorp).
 // See scrape/compiled-data.json for full sources.
+
+// Single source of truth for the WhatsApp ordering number.
+// Used by BRAND.whatsapp below and by whatsappLink() in product cards etc.
+export const WHATSAPP_NUMBER = "59175019023";
+
+/** Build a wa.me deep link with an optional prefilled message. */
+export function whatsappLink(message?: string): string {
+  const base = `https://wa.me/${WHATSAPP_NUMBER}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
 export const BRAND = {
   name: "Family Farm Bolivia",
   founder: "Sandra Da Silva Straube",
@@ -19,10 +29,9 @@ export const BRAND = {
   instagramHandle: "@familyfarm_bolivia",
   // IG DM deep link for ordering (mobile + desktop)
   instagramDm: "https://ig.me/m/familyfarm_bolivia",
-  // WhatsApp ordering — Sandra uses IG DMs as primary, but wa.me is the
-  // universal fallback. Replace with the real number once confirmed.
-  whatsapp: "https://wa.me/59170000000?text=" + encodeURIComponent("¡Hola Family Farm! Quiero hacer un pedido de galletas de arroz 🌾"),
-  whatsappNumber: "+591 70000000",
+  // WhatsApp ordering — real number +591 75019023
+  whatsapp: whatsappLink("¡Hola Family Farm! Quiero hacer un pedido de galletas de arroz 🌾"),
+  whatsappNumber: "+591 75019023",
   email: "hola@familyfarmbolivia.com",
   // Real origin story, verbatim from IG post (Nov 15, 2024, shortcode DCZ13xAJ2Fi)
   originStory:
@@ -76,7 +85,7 @@ export const PRODUCTS: ProductVariant[] = [
     tagline: "Indulgencia sin culpa.",
     description:
       "Un dulce capricho con un toque de canela y miel. Devuelve la alegría del crujido dulce, sin lácteos ni gluten.",
-    image: "/images/product-sweet.png",
+    image: "/images/product-sin-sal.webp",
     accent: "caramel",
     available: false,
   },

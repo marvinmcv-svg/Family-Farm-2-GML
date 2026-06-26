@@ -211,3 +211,53 @@ Stage Summary:
 - Deep-scan fixes applied: 16 bugs + 8 inconsistencies resolved, SEO + accessibility + UX improvements.
 - Site now has: 2 autoplay videos (hero sunset + story origin), real branded product packaging photos, persistent WhatsApp ordering widget, 7 order CTAs (header/hero/products×2/find-us/widget), proper "Con Sal" naming, clean SEO with structured data.
 - Dev server stable (HTTP 200), lint clean, browser-verified, no errors.
+
+---
+Task ID: N1
+Agent: orchestrator (main)
+Task: Update WhatsApp number to +59175019023, change Dulce image to Sin Sal photo, ensure mobile-friendly, full smoke test, double-check
+
+Work Log:
+- Grep'd all source for old number (59170000000): found 3 references — content.ts BRAND.whatsapp, BRAND.whatsappNumber, and products.tsx OrderButton (hardcoded, drift risk).
+- Made WhatsApp number DRY (single source of truth): added WHATSAPP_NUMBER="59175019023" constant + whatsappLink(message?) helper to content.ts. BRAND.whatsapp now uses whatsappLink(). products.tsx OrderButton now imports whatsappLink instead of hardcoding. Zero old-number references remain.
+- Updated BRAND.whatsappNumber display to "+591 75019023".
+- Changed Dulce product image from /images/product-sweet.png to /images/product-sin-sal.webp (same as Sin Sal, per user request). Removed orphaned product-sweet.png.
+- Fixed Radix Dialog accessibility warning ("Missing Description for DialogContent") by adding aria-describedby={undefined} to lead-modal DialogContent (Radix-recommended approach when description is conditionally rendered).
+
+Full smoke test (Agent Browser, desktop 1440x900 + mobile 390x844):
+DESKTOP:
+- WhatsApp number: 6 wa.me links ALL use 59175019023, 0 old references. 3 unique prefilled messages (general / Sin Sal / Con Sal).
+- Dulce image: "Dulce -> product-sin-sal.webp" confirmed.
+- All product images load (900px, 0 broken).
+- Hero video readyState=4 (sunset-snack.mp4), Story video readyState=4 (origin-story.mp4).
+- Lead modal: opened via La Paz button (city pre-selected), filled email, submitted → success state "Estás en la lista" shown, DB count increased 2→3.
+- WhatsApp widget: visible after scroll, opens panel with WhatsApp + Instagram DM options, 7 links with new number.
+- No errors, no console warnings (a11y warning GONE after fix).
+
+MOBILE (390x844):
+- No horizontal overflow (scrollWidth == clientWidth).
+- Hamburger menu present, opens with "Pedir ahora" + nav links.
+- Hero video plays, CTAs stack vertically (flex-col on mobile).
+- Product cards stack vertically, real branded packaging photos visible, "Pedir ahora" buttons tappable (≥44px per VLM).
+- WhatsApp widget: 64x64 button, fixed bottom-right, doesn't cover content; panel opens and fits 390px width (VLM confirmed readable, no overflow).
+- 6 gallery items all load, footer present.
+- No console errors/warnings.
+
+VLM visual review (3 mobile screenshots):
+- Hero: "clean, no overflow, stacked properly, readable, no visual problems"
+- Products: "cards stack vertically, real branded packaging visible, Pedir ahora buttons tappable ≥44px, no layout issues"
+- WhatsApp panel: "readable, fits 390px width, both options visible, no overflow"
+
+Double-check:
+- Lint: clean (0 errors, 0 warnings).
+- Dev log: only 200/201 responses, no errors/warnings/500s.
+- All 13 images on page load (0 broken) after full scroll.
+- DB: leads API works (POST 201, GET counts correct).
+
+Stage Summary:
+- WhatsApp number = +591 75019023 everywhere (DRY single source of truth).
+- Dulce uses product-sin-sal.webp (same as Sin Sal).
+- Mobile-friendly verified (VLM + Agent Browser on 390px).
+- Full smoke test passed (desktop + mobile, all interactions, no errors).
+- Accessibility warning fixed.
+- Dev server stable, lint clean, no errors.

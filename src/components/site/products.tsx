@@ -1,6 +1,6 @@
 "use client";
 
-import { PRODUCTS } from "@/lib/content";
+import { PRODUCTS, whatsappLink } from "@/lib/content";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Check, Sparkles, ShoppingBag, Bell } from "lucide-react";
@@ -189,12 +189,10 @@ export function Products() {
 }
 
 function OrderButton({ flavor, className }: { flavor: string; className?: string }) {
-  const msg = encodeURIComponent(
-    `¡Hola Family Farm! Quiero pedir galletas de arroz sabor ${flavor} 🌾`
-  );
+  const href = whatsappLink(`¡Hola Family Farm! Quiero pedir galletas de arroz sabor ${flavor} 🌾`);
   return (
     <Button asChild className={`bg-terracotta text-terracotta-foreground hover:bg-terracotta/90 ${className ?? ""}`}>
-      <a href={`https://wa.me/59170000000?text=${msg}`} target="_blank" rel="noopener noreferrer">
+      <a href={href} target="_blank" rel="noopener noreferrer">
         <ShoppingBag className="h-4 w-4" />
         Pedir ahora
       </a>

@@ -85,7 +85,10 @@ export function LeadModal() {
         if (!o) closeModal();
       }}
     >
-      <DialogContent className="sm:max-w-md bg-card border-border">
+      <DialogContent
+        className="sm:max-w-md bg-card border-border"
+        aria-describedby={undefined}
+      >
         {done ? (
           <div className="py-6 text-center space-y-4">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sage/20">
